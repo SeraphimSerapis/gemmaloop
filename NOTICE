@@ -1,0 +1,42 @@
+gemmaloop
+Copyright 2026 Tim Messerschmidt
+
+This product includes software and architectural designs derived from and
+inspired by the following projects:
+
+1. Looped Qwen (jasontitus/loopedqwen)
+   Source: https://github.com/jasontitus/loopedqwen
+   Model:  https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B
+   The gated_workspace recurrent-depth adapter architecture, WorkspaceEntry and
+   CrossPassMixer pass conditioning, detached-stem top-K KL retention training
+   pattern, LoopCD-Hidden extrapolation, and frozen-experts MoE pattern are
+   ported from Jason Titus's loopedqwen work under the MIT License:
+
+   MIT License
+
+   Copyright (c) 2026 Jason Titus
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2. Gemma 4 & Gemma 4 Assistant Models (Google DeepMind)
+   Base model:     google/gemma-4-26B-A4B-it (Gemma Terms of Use)
+   Drafter model:  google/gemma-4-26B-A4B-it-assistant (Apache License 2.0)
+
+3. 4-bit Mixed-Precision Base Quantization (mlx-optiq / mlx-community)
+   Quantized base: mlx-community/gemma-4-26B-A4B-it-OptiQ-4bit (https://mlx-optiq.com)

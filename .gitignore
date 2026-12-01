@@ -1,0 +1,11 @@
+.venv/
+ref/
+runs/
+data/
+models/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.safetensors
+*.pyc
+.DS_Store

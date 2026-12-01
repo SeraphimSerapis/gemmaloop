@@ -1,0 +1,24 @@
+[project]
+name = "gemmaloop"
+version = "0.1.0"
+description = "Frozen-trunk recurrent-depth adapter prototype for Gemma 4 26B-A4B-it in MLX"
+requires-python = ">=3.12"
+dependencies = [
+    "mlx==0.32.5",
+    "mlx-lm==0.32.2",
+    "numpy>=1.26",
+    "pyarrow>=17.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
