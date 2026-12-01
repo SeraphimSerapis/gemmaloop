@@ -2,6 +2,9 @@
 
 **Experimental frozen-trunk recurrent-depth (`gated_workspace`) adapter and speculative decoding port for `google/gemma-4-26B-A4B-it` in Apple MLX.**
 
+* **Adapter weights (`54 MB`):** [`seraphimserapis/Looped-Gemma-4-26B-A4B-it`](https://huggingface.co/seraphimserapis/Looped-Gemma-4-26B-A4B-it) (`ckpt_400.safetensors`)
+* **Technical write-up:** [docs/WRITEUP.md](docs/WRITEUP.md)
+
 Looping a single 6-layer macro-block internally (`T=3` passes plus `LoopCD-Hidden` at `omega=0.15`) doubles reasoning accuracy on a 30-problem hard pilot slice (`33.3%` to `76.7%`, zero regressions) while cutting mean `<think>` length by `57.6%` (`1316.4` down to `557.9` tokens) and running `1.62x` faster per question (`17.62 s` vs `28.55 s`). Pairing the looped model with Google's unmodified 4-layer `gemma-4-26B-A4B-it-assistant` (`0.81 GiB` BF16) restores decode throughput to `65.28 tok/s` (`2.16x` faster wall-clock per prompt than unspeculative `T1_base` at `18.88 GB` peak RAM).
 
 > [!NOTE]
@@ -75,25 +78,26 @@ cd gemmaloop
 uv sync
 ```
 
-### Run inference (local checkpoint or HuggingFace adapter)
+### Run inference (HuggingFace adapter or local checkpoint)
 
-Standard `mlx-lm` does not implement `LoopedGemma4` yet; run prompts via [generate.py](generate.py):
+Standard `mlx-lm` does not implement `LoopedGemma4` yet; run prompts via [generate.py](generate.py), which defaults to `--adapter seraphimserapis/Looped-Gemma-4-26B-A4B-it`:
 
 ```bash
 # Non-speculative T=3 + LoopCD (interactive REPL when --prompt is omitted)
 uv run python generate.py \
-  --adapter runs/pilot_gemma4_v1/ckpt_400.safetensors \
   --prompt "A store sells notebooks for $3 each and pens for $1.50 each. Maya buys 4 notebooks and 6 pens. How much does she spend?"
 
 # With zero-shot Google Gemma 4 Assistant speculative decoding (K=4, ~65 tok/s)
 uv run python generate.py \
-  --adapter runs/pilot_gemma4_v1/ckpt_400.safetensors \
   --speculative \
   --show-thinking \
   --prompt "Write a Python function to find the longest palindromic substring."
-```
 
-You can also pass a HuggingFace adapter repo ID to `--adapter` once weights are uploaded (see [the staged HF model card](docs/HF_MODEL_CARD.md)).
+# Or load a locally trained checkpoint directly
+uv run python generate.py \
+  --adapter runs/pilot_gemma4_v1/ckpt_400.safetensors \
+  --speculative
+```
 
 ### Verify unit gates, train, and benchmark
 
@@ -123,7 +127,7 @@ uv run python bench_speculative_gemma4.py
 * [train_assistant_gemma4.py](train_assistant_gemma4.py) & [bench_speculative_gemma4.py](bench_speculative_gemma4.py): Drafter calibration and speculative benchmarking suite.
 * [generate.py](generate.py): Single-prompt and interactive CLI runner.
 * [scripts/make_visuals.py](scripts/make_visuals.py): Reproducible generator for the 4 charts and GIFs in [docs/assets](docs/assets).
-* [docs/WRITEUP.md](docs/WRITEUP.md) & [docs/HF_MODEL_CARD.md](docs/HF_MODEL_CARD.md): Full write-up and staged HuggingFace adapter model card.
+* [docs/WRITEUP.md](docs/WRITEUP.md) & [docs/HF_MODEL_CARD.md](docs/HF_MODEL_CARD.md): Full write-up and HuggingFace model card for `seraphimserapis/Looped-Gemma-4-26B-A4B-it`.
 
 ---
 

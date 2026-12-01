@@ -164,7 +164,7 @@ def _run_once(
 def main() -> None:
     ap = argparse.ArgumentParser(description="Generate with Looped Gemma 4 26B-A4B (MLX).")
     ap.add_argument("--model", default="mlx-community/gemma-4-26B-A4B-it-OptiQ-4bit")
-    ap.add_argument("--adapter", default="runs/pilot_gemma4_v1/ckpt_400.safetensors")
+    ap.add_argument("--adapter", default="seraphimserapis/Looped-Gemma-4-26B-A4B-it")
     ap.add_argument("--adapter-file", default="ckpt_400.safetensors")
     ap.add_argument("--prompt", default=None, help="Single prompt; omit for interactive REPL.")
     ap.add_argument("--passes", type=int, default=3)
